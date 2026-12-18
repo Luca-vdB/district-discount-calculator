@@ -41,6 +41,49 @@ body {
   background-color: #c8a57d;
 }
 
+.calculator-navigation {
+  margin: 16px;
+  text-align: center;
+}
+
+.favor-input {
+  width: 90px;
+}
+
+.favor-team + .favor-team {
+  margin-top: 24px;
+}
+
+.favor-team h2 {
+  text-align: center;
+}
+
+.favor-page-layout {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  justify-content: center;
+  gap: 16px;
+  align-items: start;
+}
+
+.favor-team-list {
+  min-width: 0;
+}
+
+.favor-cost-reference table {
+  margin: 0 auto;
+}
+
+@media (max-width: 1100px) {
+  .favor-page-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .favor-cost-reference {
+    justify-self: center;
+  }
+}
+
 td {
   vertical-align: middle; /* This will align all content in the cell vertically in the center */
   padding: 8px; /* Optional: add some padding for better spacing */
