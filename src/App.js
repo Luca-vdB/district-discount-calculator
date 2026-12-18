@@ -5,11 +5,11 @@ const MAX_FAVOR_PLAYERS = 6;
 const MAX_RESOLUTIONS = 6;
 
 function getVotesAffordable(favor) {
-  return Math.floor(0.5 + Math.sqrt(0.25 + favor / 5));
+  return Math.floor(0.5 + Math.sqrt(0.25 + favor / 2));
 }
 
 function getFavorCostForVotes(votes) {
-  return 5 * votes * (votes - 1);
+  return 2 * votes * (votes - 1);
 }
 
 function getOptimalFavorForResolution(numPlayers, totalFavor) {
@@ -19,7 +19,7 @@ function getOptimalFavorForResolution(numPlayers, totalFavor) {
   const maxVotes = getVotesAffordable(totalFavor / numPlayers);
 
   for (let voteCount = 2; voteCount < maxVotes + 2; voteCount += 1) {
-    const currentPrice = (voteCount - 1) * 10;
+    const currentPrice = (voteCount - 1) * 4;
 
     for (let player = 0; player < numPlayers; player += 1) {
       if (remainingFavor < currentPrice) {
@@ -329,7 +329,7 @@ function App() {
                 </tr>
               </thead>
               <tbody>
-                {Array.from({ length: 10 }, (_, index) => {
+                {Array.from({ length: 12 }, (_, index) => {
                   const votes = index + 1;
                   return (
                     <tr key={votes}>

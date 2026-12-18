@@ -114,23 +114,27 @@ test('keeps player counts and Favor values independent between teams', () => {
 
   fireEvent.change(getTeamPlayerInput(1, 1), { target: { value: '10' } });
   expect(teamOne.getByLabelText('Current Votes for Team 1 Player 1'))
-    .toHaveTextContent('R1: 2, R2: 1, R3: 1');
+    .toHaveTextContent('R1: 2, R2: 2, R3: 1');
   expect(teamTwo.getByLabelText('Current Votes for Team 2 Player 1'))
     .toHaveTextContent('R1: 1, R2: 1, R3: 1');
 });
 
-test('shows ten vote costs in the reference table', () => {
+test('shows twelve vote costs in the reference table', () => {
   render(<App />);
   fireEvent.click(screen.getByRole('button', { name: 'Diplomatic Favor Calculator' }));
 
   const costReference = within(
     screen.getByRole('complementary', { name: 'Vote cost reference' })
   );
-  expect(costReference.getAllByRole('row')).toHaveLength(11);
+  expect(costReference.getAllByRole('row')).toHaveLength(13);
   expect(costReference.getByRole('columnheader', { name: 'Votes' })).toBeInTheDocument();
   expect(costReference.getByRole('columnheader', { name: 'Diplomatic favor' })).toBeInTheDocument();
   expect(costReference.getByRole('row', { name: '1 0' })).toBeInTheDocument();
-  expect(costReference.getByRole('row', { name: '10 450' })).toBeInTheDocument();
+  expect(costReference.getByRole('row', { name: '2 4' })).toBeInTheDocument();
+  expect(costReference.getByRole('row', { name: '3 12' })).toBeInTheDocument();
+  expect(costReference.getByRole('row', { name: '10 180' })).toBeInTheDocument();
+  expect(costReference.getByRole('row', { name: '11 220' })).toBeInTheDocument();
+  expect(costReference.getByRole('row', { name: '12 264' })).toBeInTheDocument();
 });
 
 test('distributes favor optimally across six resolutions', () => {
@@ -146,15 +150,15 @@ test('distributes favor optimally across six resolutions', () => {
   });
 
   expect(teamOne.getByLabelText('Current Votes for Team 1 Player 1'))
-    .toHaveTextContent('R1: 2, R2: 1, R3: 1');
+    .toHaveTextContent('R1: 2, R2: 2, R3: 1');
   expect(teamOne.getByLabelText('Current Votes for Team 1 Player 2'))
-    .toHaveTextContent('R1: 2, R2: 2, R3: 1');
-  expect(teamOne.getByLabelText('Optimal Favor for Team 1 Player 1')).toHaveTextContent('20');
-  expect(teamOne.getByLabelText('Optimal Favor for Team 1 Player 2')).toHaveTextContent('10');
+    .toHaveTextContent('R1: 3, R2: 2, R3: 2');
+  expect(teamOne.getByLabelText('Optimal Favor for Team 1 Player 1')).toHaveTextContent('16');
+  expect(teamOne.getByLabelText('Optimal Favor for Team 1 Player 2')).toHaveTextContent('12');
   expect(teamOne.getByLabelText('Max Votes for Team 1 Player 1'))
-    .toHaveTextContent('R1: 2, R2: 2, R3: 1');
+    .toHaveTextContent('R1: 3, R2: 2, R3: 1');
   expect(teamOne.getByLabelText('Max Votes for Team 1 Player 2'))
-    .toHaveTextContent('R1: 2, R2: 1, R3: 1');
+    .toHaveTextContent('R1: 3, R2: 1, R3: 1');
 });
 
 test('placing a district unlocks it and increments its placed count', () => {
